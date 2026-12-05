@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Information Form</title>
+</head>
+<body>
+
+    <h1>Student Information Form</h1>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Student Name:</label>
+        <input type="text" name="name">
+        <br><br>
+
+        <label>Student ID:</label>
+        <input type="text" name="student_id">
+        <br><br>
+
+        <label>Major:</label>
+        <select name="major">
+            <option>Computer Science</option>
+            <option>Information Technology</option>
+            <option>Business</option>
+            <option>Other</option>
+        </select>
+        <br><br>
+
+        <label>Class Standing:</label><br>
+        <input type="radio" name="standing" value="Freshman"> Freshman
+        <input type="radio" name="standing" value="Sophomore"> Sophomore
+        <input type="radio" name="standing" value="Junior"> Junior
+        <input type="radio" name="standing" value="Senior"> Senior
+        <br><br>
+
+        <label>Programming Languages Known:</label><br>
+        <input type="checkbox" name="languages" value="Python"> Python
+        <input type="checkbox" name="languages" value="Java"> Java
+        <input type="checkbox" name="languages" value="C++"> C++
+        <input type="checkbox" name="languages" value="JavaScript"> JavaScript
+        <br><br>
+
+        <label>Expected Graduation Year:</label>
+        <input type="number" name="graduation">
+        <br><br>
+
+        <label>Comments:</label><br>
+        <textarea name="comments" rows="4" cols="40"></textarea>
+        <br><br>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+</body>
+</html>
